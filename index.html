@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AquaGuard Campus | Interactive Water Monitor</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<header class="header">
+  <div><div class="eyebrow">CAMPUS WATER CONSERVATION</div><h1>💧 AquaGuard Campus</h1>
+  <p>Smart Water Leak Detection & Wastage Monitoring System</p></div>
+  <span class="tag">INTERACTIVE PROTOTYPE</span>
+</header>
+<main>
+  <section class="metrics">
+    <article class="metric-card"><span>Latest flow rate</span><strong id="mFlow">— <small>L/min</small></strong></article>
+    <article class="metric-card"><span>Latest pressure</span><strong id="mPressure">— <small>bar</small></strong></article>
+    <article class="metric-card"><span>Today's entered usage</span><strong id="mUsage">— <small>L</small></strong></article>
+    <article class="metric-card"><span>Estimated excess flow</span><strong id="mWaste">0 <small>L</small></strong></article>
+  </section>
+
+  <section class="grid">
+    <article class="panel">
+      <div class="panel-title"><div><h2>Enter sensor readings</h2><p>Enter values manually, then analyse them.</p></div><span class="dot">● INPUT</span></div>
+      <form id="readingForm">
+        <label for="building">Campus building</label>
+        <select id="building" required>
+          <option value="Engineering Block">Engineering Block</option>
+          <option value="Library">Library</option>
+          <option value="College Canteen">College Canteen</option>
+          <option value="Hostel Block">Hostel Block</option>
+          <option value="Administration Block">Administration Block</option>
+        </select>
+        <div class="form-grid">
+          <div><label for="flow">Water flow rate (L/min)</label><input id="flow" type="number" min="0" max="500" step="0.1" placeholder="e.g. 12.4" required></div>
+          <div><label for="pressure">Pipeline pressure (bar)</label><input id="pressure" type="number" min="0" max="20" step="0.1" placeholder="e.g. 2.8" required></div>
+          <div><label for="usage">Today's water usage (litres)</label><input id="usage" type="number" min="0" max="1000000" step="1" placeholder="e.g. 1240" required></div>
+          <div><label for="duration">Suspected leak duration (minutes)</label><input id="duration" type="number" min="0" max="1440" step="1" value="5" required></div>
+        </div>
+        <div class="buttons"><button type="submit">Analyse readings</button><button type="button" class="secondary" id="sampleBtn">Fill sample values</button><button type="reset" class="quiet" id="resetBtn">Clear form</button></div>
+      </form>
+      <p class="hint">Demo thresholds: flow above 25 L/min OR pressure below 1.5 bar indicates a possible leak. Adjust these thresholds for real campus data.</p>
+    </article>
+
+    <article class="panel status-panel">
+      <h2>Detection result</h2>
+      <div id="statusBox" class="status neutral"><span id="statusIcon">●</span><div><strong id="statusTitle">Waiting for input</strong><p id="statusMessage">Enter readings and select Analyse readings.</p></div></div>
+      <div class="result-list">
+        <div><span>Selected building</span><b id="rBuilding">—</b></div>
+        <div><span>Flow condition</span><b id="rFlow">Not checked</b></div>
+        <div><span>Pressure condition</span><b id="rPressure">Not checked</b></div>
+        <div><span>Estimated excess water</span><b id="rWaste">—</b></div>
+      </div>
+    </article>
+  </section>
+
+  <section class="charts">
+    <article class="panel"><div class="panel-title"><div><h2>Flow & pressure history</h2><p>Readings you enter appear here.</p></div></div><canvas id="historyChart"></canvas></article>
+    <article class="panel"><div class="panel-title"><div><h2>Water usage by entry</h2><p>Daily usage values from your inputs.</p></div></div><canvas id="usageChart"></canvas></article>
+  </section>
+
+  <section class="panel">
+    <div class="panel-title"><div><h2>Reading history</h2><p>Each analysis is added to this table.</p></div><button id="clearHistory" class="secondary small">Clear history</button></div>
+    <div class="table-wrap"><table><thead><tr><th>#</th><th>Time</th><th>Building</th><th>Flow (L/min)</th><th>Pressure (bar)</th><th>Usage (L)</th><th>Result</th></tr></thead><tbody id="historyBody"><tr><td colspan="7" class="empty">No readings entered yet.</td></tr></tbody></table></div>
+  </section>
+
+  <section class="panel how">
+    <h2>How the system works</h2>
+    <div class="steps"><div><b>1 · INPUT</b><p>You enter building, flow, pressure, daily usage and suspected duration.</p></div><div><b>2 · PROCESSING</b><p>The browser compares values with set thresholds and estimates excess flow.</p></div><div><b>3 · OUTPUT</b><p>It displays the result, updates charts and records the reading in the table.</p></div></div>
+  </section>
+  <p class="disclaimer">Academic simulation only. You enter the readings manually; no physical IoT sensors are connected. The leak check uses threshold rules, not a trained machine-learning model. Estimated excess water is an approximation: max(flow − 12.4, 0) × duration.</p>
+</main>
+<footer>AquaGuard Campus · Interactive student prototype</footer>
+<script src="script.js"></script>
+</body></html>
